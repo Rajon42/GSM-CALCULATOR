@@ -19,6 +19,7 @@ const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v??
 let set=Object.assign({lang:'en',theme:'light'},store.get('gsm_settings',{})),hist=store.get('gsm_history',[]),out={c:'',r:''};
 const t=k=>T[set.lang][k]||T.en[k]||k;
 const fmt=n=>(+n.toPrecision(10)).toLocaleString('en-US',{maximumFractionDigits:4});
+const fmtK=n=>(+n.toPrecision(10)).toLocaleString('en-US',{maximumFractionDigits:6});
 const val=id=>{const v=$(id).value.trim(),n=Number(v);return v!==''&&isFinite(n)&&n>0?n:NaN};
 const qty=id=>{const v=$(id).value.trim();if(v==='')return 1;const n=Number(v);return Number.isInteger(n)&&n>0?n:NaN};
 const toast=m=>{const e=$('#toast');e.textContent=m;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),1600)};
@@ -49,9 +50,9 @@ function calc(){
  if(isNaN(q)){e.textContent=t('errQ');$('#c-res').hidden=true;return}
  e.textContent='';
  const area=l*d,gsm=w*10000/area,tw=w*q,ta=area*q/10000;
- const f=`(${fmt(w)} g × 10000) ÷ (${fmt(l)} cm × ${fmt(d)} cm) = ${fmt(gsm)} GSM`;
- const rows=[[t('totalW'),fmt(tw)+' g'],[t('totalA'),fmt(ta)+' m²'],[t('qty'),fmt(q)]];
- const lines=[`${t('weight')}: ${fmt(w)} g`,`${t('length')}: ${fmt(l)} cm`,`${t('width')}: ${fmt(d)} cm`,`${t('qty')}: ${fmt(q)}`,`${t('totalW')}: ${fmt(tw)} g`,`${t('totalA')}: ${fmt(ta)} m²`,f];
+ const f=`(${fmtK(w/1000)} kg × 1000 × 10000) ÷ (${fmt(l)} cm × ${fmt(d)} cm) = ${fmt(gsm)} GSM`;
+ const rows=[[t('totalW'),fmtK(tw/1000)+' kg'],[t('totalA'),fmt(ta)+' m²'],[t('qty'),fmt(q)]];
+ const lines=[`${t('weight')}: ${fmtK(w/1000)} kg`,`${t('length')}: ${fmt(l)} cm`,`${t('width')}: ${fmt(d)} cm`,`${t('qty')}: ${fmt(q)}`,`${t('totalW')}: ${fmtK(tw/1000)} kg`,`${t('totalA')}: ${fmt(ta)} m²`,f];
  card('c',fmt(gsm),'GSM',rows,f,`${t('calc')}\n`+lines.join('\n'));
  save('c',`${fmt(gsm)} GSM`,lines);
 }
@@ -62,11 +63,11 @@ function rev(){
  if(isNaN(q)){e.textContent=t('errQ');$('#r-res').hidden=true;return}
  e.textContent='';
  const area=l*d,per=g*area/10000,tw=per*q,ta=area*q/10000;
- const f=`${fmt(g)} GSM × (${fmt(l)} cm × ${fmt(d)} cm) ÷ 10000 × ${fmt(q)} = ${fmt(tw)} g`;
- const rows=[[t('perPiece'),fmt(per)+' g'],['',fmt(tw/1000)+' kg'],[t('totalA'),fmt(ta)+' m²'],[t('qty'),fmt(q)]];
- const lines=[`GSM: ${fmt(g)}`,`${t('length')}: ${fmt(l)} cm`,`${t('width')}: ${fmt(d)} cm`,`${t('qty')}: ${fmt(q)}`,`${t('perPiece')}: ${fmt(per)} g`,`${t('reqW')}: ${fmt(tw)} g`,f];
- card('r',fmt(tw),'g',rows,f,`${t('rev')}\n`+lines.join('\n'));
- save('r',`${t('reqW')}: ${fmt(tw)} g`,lines);
+ const f=`${fmt(g)} GSM × (${fmt(l)} cm × ${fmt(d)} cm) ÷ 10000 ÷ 1000 × ${fmt(q)} = ${fmtK(tw/1000)} kg`;
+ const rows=[[t('perPiece'),fmtK(per/1000)+' kg'],[t('totalA'),fmt(ta)+' m²'],[t('qty'),fmt(q)]];
+ const lines=[`GSM: ${fmt(g)}`,`${t('length')}: ${fmt(l)} cm`,`${t('width')}: ${fmt(d)} cm`,`${t('qty')}: ${fmt(q)}`,`${t('perPiece')}: ${fmtK(per/1000)} kg`,`${t('reqW')}: ${fmtK(tw/1000)} kg`,f];
+ card('r',fmtK(tw/1000),'kg',rows,f,`${t('rev')}\n`+lines.join('\n'));
+ save('r',`${t('reqW')}: ${fmtK(tw/1000)} kg`,lines);
 }
 function renderHist(){
  const ul=$('#h-list');
