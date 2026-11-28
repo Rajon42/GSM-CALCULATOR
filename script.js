@@ -30,7 +30,7 @@ function applyAll(){
  document.documentElement.lang=set.lang;document.documentElement.dataset.theme=set.theme;
  $$('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
  $('#s-lang').value=set.lang;$('#s-theme').value=set.theme;
- document.title=t('app');$('meta[name=theme-color]').content=set.theme==='dark'?'#0b1220':'#0a1f44';
+ document.title=t('app');$('meta[name=theme-color]').content=set.theme==='dark'?'#0b1220':'#085041';
  ['c','r'].forEach(p=>{$('#'+p+'-res').hidden=true;$('#'+p+'-err').textContent=''});renderHist();
 }
 function go(id){$$('.page').forEach(p=>p.classList.toggle('active',p.id===id));$$('.bar button').forEach(b=>b.classList.toggle('on',b.dataset.go===id));window.scrollTo(0,0)}
