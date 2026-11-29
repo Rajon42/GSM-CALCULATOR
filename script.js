@@ -24,8 +24,8 @@ const val=id=>{const v=$(id).value.trim(),n=Number(v);return v!==''&&isFinite(n)
 const qty=id=>{const v=$(id).value.trim();if(v==='')return 1;const n=Number(v);return Number.isInteger(n)&&n>0?n:NaN};
 const toast=m=>{const e=$('#toast');e.textContent=m;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),1600)};
 
-$$('select.uw').forEach(s=>s.innerHTML=Object.keys(W).map(k=>`<option>${k}</option>`).join(''));
-$$('select.ul').forEach(s=>{s.innerHTML=Object.keys(L).map(k=>`<option>${k}</option>`).join('');s.value='cm'});
+$$('select.uw').forEach(s=>{s.innerHTML=Object.keys(W).map(k=>`<option>${k}</option>`).join('');s.value='kg'});
+$$('select.ul').forEach(s=>{s.innerHTML=Object.keys(L).map(k=>`<option>${k}</option>`).join('');s.value='m'});
 
 function applyAll(){
  document.documentElement.lang=set.lang;document.documentElement.dataset.theme=set.theme;
@@ -80,7 +80,7 @@ document.addEventListener('click',async e=>{
  const g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return}
  const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
  if(a==='calc')calc();else if(a==='rev')rev();
- else if(a==='reset'){const p=b.dataset.f==='calc'?'c':'r';$$('#'+b.dataset.f+' input').forEach(i=>i.value='');$('#'+p+'-res').hidden=true;$('#'+p+'-err').textContent=''}
+ else if(a==='reset'){const p=b.dataset.f==='calc'?'c':'r';$$('#'+b.dataset.f+' input').forEach(i=>i.value='');$$('#'+b.dataset.f+' select.uw').forEach(s=>s.value='kg');$$('#'+b.dataset.f+' select.ul').forEach(s=>s.value='m');$('#'+p+'-res').hidden=true;$('#'+p+'-err').textContent=''}
  else if(a==='copy')copy(out[b.dataset.p]);
  else if(a==='share'){if(navigator.share){try{await navigator.share({title:t('app'),text:out[b.dataset.p]})}catch{}}else copy(out[b.dataset.p])}
  else if(a==='view')b.closest('li').classList.toggle('open');
