@@ -5,12 +5,14 @@
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <title>GSM Calculator</title><link rel="stylesheet" href="style.css"></head>
 <body>
-<header class="top"><h1 data-i="app">GSM Calculator</h1><span class="ver">v1.0.3</span></header>
+<header class="top"><h1 data-i="app">GSM Calculator</h1><span class="ver">v1.0.4</span></header>
 <main>
 <section id="home" class="page active">
  <div class="hero"><h2 data-i="welcome"></h2><p data-i="welcomeSub"></p><code>GSM = (W × 10000) ÷ (L × W)</code></div>
  <button class="card tile" data-go="calc"><b data-i="calc"></b><span data-i="calcD"></span></button>
  <button class="card tile" data-go="rev"><b data-i="rev"></b><span data-i="revD"></span></button>
+ <button class="card tile" data-go="sqm"><b data-i="sqmT"></b><span data-i="sqmD"></span></button>
+ <button class="card tile" data-go="roll"><b data-i="rollT"></b><span data-i="rollD"></span></button>
  <button class="card tile" data-go="hist"><b data-i="hist"></b><span data-i="histD"></span></button>
 </section>
 
@@ -36,6 +38,30 @@
  <div class="card result" id="r-res" hidden></div>
 </section>
 
+<section id="sqm" class="page">
+ <div class="card"><h2 data-i="sqmT"></h2>
+ <label><span data-i="totalSqm"></span><input id="s-s" type="number" inputmode="decimal" step="any" min="0"></label>
+ <label><span>GSM</span><input id="s-g" type="number" inputmode="decimal" step="any" min="0"></label>
+ <p class="err" id="s-err" role="alert"></p>
+ <div class="btns"><button class="btn pri" data-act="sqm" data-i="calcBtn"></button><button class="btn" data-act="reset" data-f="sqm" data-i="reset"></button></div></div>
+ <div class="card result" id="s-res" hidden></div>
+</section>
+
+<section id="roll" class="page">
+ <div class="card"><h2 data-i="rollT"></h2>
+ <label><span data-i="bag"></span><select id="k-size"></select></label>
+ <label id="k-nl" hidden><span data-i="sizeName"></span><input id="k-name" type="text" placeholder="1250×1000"></label>
+ <label><span data-i="sqmRoll"></span><input id="k-sqm" type="number" inputmode="decimal" step="any" min="0"></label>
+ <p class="err" id="k-serr" role="alert"></p>
+ <div class="btns"><button class="btn" id="k-save" data-act="saveSize" data-i="saveSize" hidden></button><button class="btn danger" id="k-del" data-act="delSize" data-i="delSize" hidden></button></div></div>
+ <div class="card">
+ <label><span data-i="rollW"></span><div class="row"><input id="k-w" type="number" inputmode="decimal" step="any" min="0"><button class="btn pri addb" data-act="addRoll" data-i="add"></button></div></label>
+ <p class="err" id="k-err" role="alert"></p>
+ <ul id="k-list" class="hist"></ul>
+ <div class="btns"><button class="btn" data-act="resetRoll" data-i="reset"></button></div></div>
+ <div class="card result" id="k-res" hidden></div>
+</section>
+
 <section id="hist" class="page">
  <div class="card"><div class="between"><h2 data-i="hist"></h2><button class="btn danger sm" data-act="clearAll" data-i="clearAll"></button></div>
  <ul id="h-list" class="hist"></ul></div>
@@ -46,7 +72,7 @@
  <label><span data-i="lang"></span><select id="s-lang"><option value="en">English</option><option value="bn">বাংলা</option></select></label>
  <label><span data-i="theme"></span><select id="s-theme"><option value="light" data-i="light"></option><option value="dark" data-i="dark"></option></select></label>
  <button class="btn danger" data-act="clearAll" data-i="clearAll"></button></div>
- <div class="card"><h2 data-i="about"></h2><p data-i="aboutTxt"></p><p><b data-i="version"></b>: 1.0.3</p><p>Developed by Rajon @2026</p></div>
+ <div class="card"><h2 data-i="about"></h2><p data-i="aboutTxt"></p><p><b data-i="version"></b>: 1.0.4</p><p>Developed by Rajon @2026</p></div>
 </section>
 </main>
 <div id="toast" role="status"></div>
@@ -54,6 +80,8 @@
  <button data-go="home" class="on"><i>⌂</i><span data-i="home"></span></button>
  <button data-go="calc"><i>▦</i><span data-i="calcN"></span></button>
  <button data-go="rev"><i>⇄</i><span data-i="revN"></span></button>
+ <button data-go="sqm"><i>㎡</i><span data-i="sqmN"></span></button>
+ <button data-go="roll"><i>∑</i><span data-i="rollN"></span></button>
  <button data-go="hist"><i>☰</i><span data-i="hist"></span></button>
  <button data-go="set"><i>⚙</i><span data-i="set"></span></button>
 </nav>
