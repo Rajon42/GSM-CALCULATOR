@@ -215,4 +215,4 @@ $('#s-theme').onchange=e=>{set.theme=e.target.value;store.set('gsm_settings',set
 applyAll();
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('service-worker.js').catch(()=>{}));
 })();
- 
+                                                                                                      
