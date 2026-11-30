@@ -61,7 +61,20 @@
  <div class="btns"><button class="btn" data-act="resetRoll" data-i="reset"></button></div></div>
  <div class="card result" id="k-res" hidden></div>
 </section>
-
+<section id="len" class="page">
+ <div class="card"><h2 data-i="lenT"></h2>
+ <label><span data-i="bag"></span><select id="l-size"></select></label>
+ <div id="l-cu" hidden>
+ <label><span data-i="lenMm"></span><input id="l-cl" type="number" inputmode="decimal" step="any" min="0"></label>
+ <label><span data-i="widMm"></span><input id="l-cw" type="number" inputmode="decimal" step="any" min="0"></label>
+ </div>
+ <p class="err" id="l-serr" role="alert"></p>
+ <div class="btns"><button class="btn" id="l-save" data-act="lSave" data-i="saveSize" hidden></button><button class="btn danger" id="l-del" data-act="lDel" data-i="delSize" hidden></button></div></div>
+ <div class="card">
+ <label><span data-i="bagQty"></span><input id="l-q" type="number" inputmode="numeric" step="1" min="1"></label>
+ <p class="err" id="l-err" role="alert"></p></div>
+ <div class="card result" id="l-res" hidden></div>
+</section>
 <section id="hist" class="page">
  <div class="card"><div class="between"><h2 data-i="hist"></h2><button class="btn danger sm" data-act="clearAll" data-i="clearAll"></button></div>
  <ul id="h-list" class="hist"></ul></div>
@@ -83,6 +96,7 @@
  <button data-go="sqm"><i>㎡</i><span data-i="sqmN"></span></button>
  <button data-go="roll"><i>∑</i><span data-i="rollN"></span></button>
   <button class="card tile" data-go="len"><b data-i="lenT"></b><span data-i="lenD"></span></button>
+  <button data-go="len"><i>↔</i><span data-i="lenN"></span></button>
  <button data-go="hist"><i>☰</i><span data-i="hist"></span></button>
  <button data-go="set"><i>⚙</i><span data-i="set"></span></button>
 </nav>
