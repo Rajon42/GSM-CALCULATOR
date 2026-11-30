@@ -37,3 +37,6 @@ input:focus,select:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 3px
 .bar i{font-style:normal;font-size:1.3rem}.bar .on{color:#4ade80;font-weight:700}
 #toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#111c;color:#fff;padding:9px 16px;border-radius:20px;opacity:0;pointer-events:none;transition:.25s;z-index:20}#toast.show{opacity:1}
 @media(min-width:700px){main{max-width:720px;padding:24px}.bar{justify-content:center}.bar button{max-width:130px}}
+.bar button{font-size:.62rem}.bar i{font-size:1.15rem}
+.btns .btn.danger{width:auto;flex:1}
+.addb{flex:none;width:30%;margin-top:5px}
