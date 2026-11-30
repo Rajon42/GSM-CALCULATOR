@@ -12,7 +12,8 @@ version:'Version',reqW:'Required total weight',perPiece:'Weight per piece',gsmOu
 sqmN:'SQM',sqmT:'SQM → Weight',sqmD:'Total SQM + GSM → required weight',rollN:'Rolls',rollT:'Roll Weights',rollD:'Add roll weights → total, average, GSM',
 totalSqm:'Total SQM',bag:'Bag size',custom:'Custom',sizeName:'Size name',sqmRoll:'SQM per roll',saveSize:'Save size',delSize:'Delete size',
 confirmSize:'Delete this size?',sizeSaved:'Size saved',errName:'Enter a size name',errSqm:'Enter SQM per roll (greater than 0)',
-rollW:'Roll weight (kg)',add:'Add',rolls:'Rolls',avgW:'Average weight',saveH:'Save to History',saved:'Saved',noRolls:'No rolls added yet.',errW:'Enter a valid weight greater than 0',pickCustom:'Select Custom to save a new size'},
+rollW:'Roll weight (kg)',add:'Add',rolls:'Rolls',avgW:'Average weight',saveH:'Save to History',saved:'Saved',noRolls:'No rolls added yet.',errW:'Enter a valid weight greater than 0',pickCustom:'Select Custom to save a new size',
+lenN:'Length',lenT:'Bag Length',lenD:'Bag count → roll length',lenMm:'Length (mm)',widMm:'Width (mm)',bagQty:'Number of bags',lenRes:'Length',errLW:'Enter length and width (mm) greater than 0',errBag:'Enter number of bags (whole number ≥ 1)'},
 bn:{app:'জিএসএম ক্যালকুলেটর',home:'হোম',calc:'জিএসএম ক্যালকুলেটর',calcN:'জিএসএম',rev:'রিভার্স ক্যালকুলেটর',revN:'রিভার্স',hist:'ইতিহাস',set:'সেটিংস',
 welcome:'স্বাগতম',welcomeSub:'কাগজ, কাপড়, নন-ওভেন ও জিও শিটের জন্য দ্রুত ও নির্ভুল জিএসএম হিসাব। অফলাইনে কাজ করে।',
 calcD:'ওজন + মাপ → জিএসএম',revD:'জিএসএম + মাপ → প্রয়োজনীয় ওজন',histD:'সংরক্ষিত হিসাব দেখুন',weight:'ওজন',length:'দৈর্ঘ্য',width:'প্রস্থ',qty:'পরিমাণ',opt:'(ঐচ্ছিক)',
@@ -23,7 +24,8 @@ version:'ভার্সন',reqW:'প্রয়োজনীয় মোট �
 sqmN:'SQM',sqmT:'SQM → ওজন',sqmD:'মোট SQM + জিএসএম → প্রয়োজনীয় ওজন',rollN:'রোল',rollT:'রোলের ওজন',rollD:'রোলের ওজন যোগ করে মোট, গড় ও জিএসএম',
 totalSqm:'মোট SQM',bag:'বস্তার সাইজ',custom:'কাস্টম',sizeName:'সাইজের নাম',sqmRoll:'প্রতি রোলের SQM',saveSize:'সাইজ সেভ',delSize:'সাইজ মুছুন',
 confirmSize:'এই সাইজ মুছে ফেলবেন?',sizeSaved:'সাইজ সেভ হয়েছে',errName:'সাইজের নাম লিখুন',errSqm:'প্রতি রোলের SQM দিন (০-এর বেশি)',
-rollW:'রোলের ওজন (kg)',add:'যোগ',rolls:'রোল',avgW:'গড় ওজন',saveH:'ইতিহাসে সেভ',saved:'সেভ হয়েছে',noRolls:'এখনো কোনো রোল যোগ করা হয়নি।',errW:'০-এর চেয়ে বড় সঠিক ওজন দিন',pickCustom:'নতুন সাইজ সেভ করতে কাস্টম বাছুন'}};
+rollW:'রোলের ওজন (kg)',add:'যোগ',rolls:'রোল',avgW:'গড় ওজন',saveH:'ইতিহাসে সেভ',saved:'সেভ হয়েছে',noRolls:'এখনো কোনো রোল যোগ করা হয়নি।',errW:'০-এর চেয়ে বড় সঠিক ওজন দিন',pickCustom:'নতুন সাইজ সেভ করতে কাস্টম বাছুন',
+lenN:'লেংথ',lenT:'ব্যাগের লেংথ',lenD:'ব্যাগ সংখ্যা → রোলের দৈর্ঘ্য',lenMm:'দৈর্ঘ্য (মিমি)',widMm:'প্রস্থ (মিমি)',bagQty:'ব্যাগের সংখ্যা',lenRes:'দৈর্ঘ্য',errLW:'দৈর্ঘ্য ও প্রস্থ (মিমি) ০-এর বেশি দিন',errBag:'ব্যাগের সংখ্যা দিন (১ বা বেশি পূর্ণ সংখ্যা)'}};
 const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 let set=Object.assign({lang:'en',theme:'light'},store.get('gsm_settings',{})),hist=store.get('gsm_history',[]),sizes=store.get('gsm_sizes',[]),rolls=[],out={c:'',r:'',s:''};
 const t=k=>T[set.lang][k]||T.en[k]||k;
@@ -100,7 +102,7 @@ function applyAll(){
  $('#s-lang').value=set.lang;$('#s-theme').value=set.theme;
  document.title=t('app');$('meta[name=theme-color]').content=set.theme==='dark'?'#0b1220':'#085041';
  ['c','r','s'].forEach(p=>{$('#'+p+'-res').hidden=true;$('#'+p+'-err').textContent=''});
- fillSizes();renderHist();
+ fillSizes();lFill();renderHist();
 }
 function go(id){$$('.page').forEach(p=>p.classList.toggle('active',p.id===id));$$('.bar button').forEach(b=>b.classList.toggle('on',b.dataset.go===id));window.scrollTo(0,0)}
 function card(p,big,unit,rows,formula,text){
@@ -144,11 +146,58 @@ function renderHist(){
  <div><button data-act="view" aria-label="${t('view')}">👁</button><button data-act="del" aria-label="${t('del')}">🗑</button></div></div><div class="d">${h.lines.join('\n')}</div></li>`).join('');
 }
 async function copy(txt){try{await navigator.clipboard.writeText(txt)}catch{const a=document.createElement('textarea');a.value=txt;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch{}a.remove()}toast(t('copied'))}
+
+/* ---- Bag Length tab ---- */
+const LD=[[1250,1000],[1150,900],[1125,900],[1000,800]],ALW=20;
+let lsizes=store.get('gsm_lsizes',[]);
+const bagSqm=(l,w)=>(l+ALW)/1000*w/1000*2;
+const lOpt=(l,w)=>`${l}×${w} (${fmt(bagSqm(l,w))} sqm)`;
+function lFill(sel){
+ const cur=sel||$('#l-size').value||'d0';
+ $('#l-size').innerHTML=LD.map((d,i)=>`<option value="d${i}">${lOpt(d[0],d[1])}</option>`).join('')+lsizes.map((d,i)=>`<option value="u${i}">${lOpt(d.l,d.w)}</option>`).join('')+`<option value="x">${t('custom')}</option>`;
+ $('#l-size').value=[...$('#l-size').options].some(o=>o.value===cur)?cur:'d0';
+ lChange();
+}
+function lGet(){
+ const v=$('#l-size').value,k=v[0],i=+v.slice(1);
+ if(k==='d')return LD[i];
+ if(k==='u')return[lsizes[i].l,lsizes[i].w];
+ return[val('#l-cl'),val('#l-cw')];
+}
+function lChange(){
+ const k=$('#l-size').value[0];
+ $('#l-cu').hidden=k!=='x';$('#l-save').hidden=k!=='x';$('#l-del').hidden=k!=='u';$('#l-serr').textContent='';
+ lCalc();
+}
+function lCalc(){
+ const res=$('#l-res'),e=$('#l-err'),qs=$('#l-q').value.trim();
+ e.textContent='';
+ if(qs===''){res.hidden=true;return}
+ const q=Number(qs);
+ if(!Number.isInteger(q)||q<1){e.textContent=t('errBag');res.hidden=true;return}
+ const l=lGet()[0];
+ if(isNaN(l)){res.hidden=true;return}
+ const len=q*2*(l+ALW)/1000;
+ res.innerHTML=`<h2>${t('lenRes')}</h2><div class="big">${fmt(len)} <small>m</small></div>`;
+ res.hidden=false;
+}
+function lSave(){
+ const l=val('#l-cl'),w=val('#l-cw'),e=$('#l-serr');
+ if(isNaN(l)||isNaN(w)){e.textContent=t('errLW');return}
+ lsizes.push({l,w});store.set('gsm_lsizes',lsizes);$('#l-cl').value='';$('#l-cw').value='';
+ lFill('u'+(lsizes.length-1));toast(t('sizeSaved'));
+}
+function lDel(){
+ const v=$('#l-size').value;if(v[0]!=='u'||!confirm(t('confirmSize')))return;
+ lsizes.splice(+v.slice(1),1);store.set('gsm_lsizes',lsizes);lFill('d0');toast(t('deleted'));
+}
+$('#l-size').onchange=lChange;$('#l-q').oninput=lCalc;$('#l-cl').oninput=lCalc;
+
 document.addEventListener('click',async e=>{
  const g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return}
  const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
  if(a==='calc')calc();else if(a==='rev')rev();else if(a==='sqm')sqm();
- else if(a==='addRoll')addRoll();else if(a==='saveSize')saveSize();else if(a==='delSize')delSize();else if(a==='saveRoll')saveRoll();
+ else if(a==='lSave')lSave();else if(a==='lDel')lDel();else if(a==='addRoll')addRoll();else if(a==='saveSize')saveSize();else if(a==='delSize')delSize();else if(a==='saveRoll')saveRoll();
  else if(a==='delRoll'){rolls.splice(+b.closest('li').dataset.i,1);renderRolls()}
  else if(a==='resetRoll'){rolls=[];$('#k-w').value='';$('#k-err').textContent='';renderRolls()}
  else if(a==='reset'){const p={calc:'c',rev:'r',sqm:'s'}[b.dataset.f];$$('#'+b.dataset.f+' input').forEach(i=>i.value='');$$('#'+b.dataset.f+' select.uw').forEach(s=>s.value='kg');$$('#'+b.dataset.f+' select.ul').forEach(s=>s.value='m');$('#'+p+'-res').hidden=true;$('#'+p+'-err').textContent=''}
@@ -166,3 +215,4 @@ $('#s-theme').onchange=e=>{set.theme=e.target.value;store.set('gsm_settings',set
 applyAll();
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('service-worker.js').catch(()=>{}));
 })();
+ 
