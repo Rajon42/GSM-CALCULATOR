@@ -13,7 +13,7 @@ sqmN:'SQM',sqmT:'SQM → Weight',sqmD:'Total SQM + GSM → required weight',roll
 totalSqm:'Total SQM',bag:'Bag size',custom:'Custom',sizeName:'Size name',sqmRoll:'SQM per roll',saveSize:'Save size',delSize:'Delete size',
 confirmSize:'Delete this size?',sizeSaved:'Size saved',errName:'Enter a size name',errSqm:'Enter SQM per roll (greater than 0)',
 rollW:'Roll weight (kg)',add:'Add',rolls:'Rolls',avgW:'Average weight',saveH:'Save to History',saved:'Saved',noRolls:'No rolls added yet.',errW:'Enter a valid weight greater than 0',pickCustom:'Select Custom to save a new size',
-lenN:'Length',lenT:'Bag Length',lenD:'Bag count → roll length',lenMm:'Length (mm)',widMm:'Width (mm)',bagQty:'Number of bags',lenRes:'Length',errLW:'Enter length and width (mm) greater than 0',errBag:'Enter number of bags (whole number ≥ 1)'},
+lenN:'Counter',lenT:'Counter',lenD:'Bag count → roll length',lenMm:'Length (mm)',widMm:'Width (mm)',bagQty:'Number of bags',lenRes:'Length',errLW:'Enter length and width (mm) greater than 0',errBag:'Enter number of bags (whole number ≥ 1)'},
 bn:{app:'জিএসএম ক্যালকুলেটর',home:'হোম',calc:'জিএসএম ক্যালকুলেটর',calcN:'জিএসএম',rev:'রিভার্স ক্যালকুলেটর',revN:'রিভার্স',hist:'ইতিহাস',set:'সেটিংস',
 welcome:'স্বাগতম',welcomeSub:'কাগজ, কাপড়, নন-ওভেন ও জিও শিটের জন্য দ্রুত ও নির্ভুল জিএসএম হিসাব। অফলাইনে কাজ করে।',
 calcD:'ওজন + মাপ → জিএসএম',revD:'জিএসএম + মাপ → প্রয়োজনীয় ওজন',histD:'সংরক্ষিত হিসাব দেখুন',weight:'ওজন',length:'দৈর্ঘ্য',width:'প্রস্থ',qty:'পরিমাণ',opt:'(ঐচ্ছিক)',
@@ -25,7 +25,7 @@ sqmN:'SQM',sqmT:'SQM → ওজন',sqmD:'মোট SQM + জিএসএম →
 totalSqm:'মোট SQM',bag:'বস্তার সাইজ',custom:'কাস্টম',sizeName:'সাইজের নাম',sqmRoll:'প্রতি রোলের SQM',saveSize:'সাইজ সেভ',delSize:'সাইজ মুছুন',
 confirmSize:'এই সাইজ মুছে ফেলবেন?',sizeSaved:'সাইজ সেভ হয়েছে',errName:'সাইজের নাম লিখুন',errSqm:'প্রতি রোলের SQM দিন (০-এর বেশি)',
 rollW:'রোলের ওজন (kg)',add:'যোগ',rolls:'রোল',avgW:'গড় ওজন',saveH:'ইতিহাসে সেভ',saved:'সেভ হয়েছে',noRolls:'এখনো কোনো রোল যোগ করা হয়নি।',errW:'০-এর চেয়ে বড় সঠিক ওজন দিন',pickCustom:'নতুন সাইজ সেভ করতে কাস্টম বাছুন',
-lenN:'লেংথ',lenT:'ব্যাগের লেংথ',lenD:'ব্যাগ সংখ্যা → রোলের দৈর্ঘ্য',lenMm:'দৈর্ঘ্য (মিমি)',widMm:'প্রস্থ (মিমি)',bagQty:'ব্যাগের সংখ্যা',lenRes:'দৈর্ঘ্য',errLW:'দৈর্ঘ্য ও প্রস্থ (মিমি) ০-এর বেশি দিন',errBag:'ব্যাগের সংখ্যা দিন (১ বা বেশি পূর্ণ সংখ্যা)'}};
+lenN:'কাউন্টার',lenT:'কাউন্টার',lenD:'ব্যাগ সংখ্যা → রোলের দৈর্ঘ্য',lenMm:'দৈর্ঘ্য (মিমি)',widMm:'প্রস্থ (মিমি)',bagQty:'ব্যাগের সংখ্যা',lenRes:'দৈর্ঘ্য',errLW:'দৈর্ঘ্য ও প্রস্থ (মিমি) ০-এর বেশি দিন',errBag:'ব্যাগের সংখ্যা দিন (১ বা বেশি পূর্ণ সংখ্যা)'}};
 const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 let set=Object.assign({lang:'en',theme:'light'},store.get('gsm_settings',{})),hist=store.get('gsm_history',[]),sizes=store.get('gsm_sizes',[]),rolls=[],out={c:'',r:'',s:''};
 const t=k=>T[set.lang][k]||T.en[k]||k;
@@ -215,4 +215,4 @@ $('#s-theme').onchange=e=>{set.theme=e.target.value;store.set('gsm_settings',set
 applyAll();
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('service-worker.js').catch(()=>{}));
 })();
-                                                                                                      
+ 
